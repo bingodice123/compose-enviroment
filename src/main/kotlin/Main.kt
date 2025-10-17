@@ -11,6 +11,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.loadImageBitmap
 import androidx.compose.ui.unit.*
 import java.io.File
+import java.awt.Toolkit
 
 data class DesktopIcon(val image: String, val label: String, val path: String)
 
@@ -55,9 +56,15 @@ fun launchApp(path: String){
 
 fun main() = application {
     val icons = listOf(DesktopIcon("C:\\Users\\ethan\\IdeaProjects\\testEnviroment\\src\\main\\resources\\chrome-logo.png", "Google Chrome", "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"), DesktopIcon("C:\\Users\\ethan\\IdeaProjects\\testEnviroment\\src\\main\\resources\\msedge.ico", "Microsoft Edge", "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"))
+
+    val screenSize = Toolkit.getDefaultToolkit().screenSize
+    val width = screenSize.width.dp
+    val height = (screenSize.height.dp) / 16
+
+
     val state = rememberWindowState(placement = WindowPlacement.Maximized)
     val iconState = rememberWindowState(placement = WindowPlacement.Maximized)
-    val taskbarState = rememberWindowState(placement = WindowPlacement.Maximized)
+    val taskbarState = rememberWindowState(placement = WindowPlacement.Floating, height = height, width = width, position = WindowPosition(0.dp, screenSize.height.dp - height))
 
 
     Window(onCloseRequest = ::exitApplication, undecorated = true, alwaysOnTop = false, state = state, resizable = false, focusable = false) {
@@ -67,5 +74,7 @@ fun main() = application {
         Icons(icons)
     }
 
-
+    Window(onCloseRequest = ::exitApplication, undecorated = true, alwaysOnTop = true, state = taskbarState, resizable = false, transparent = false, focusable = false) {
+        Taskbar()
+    }
 }
